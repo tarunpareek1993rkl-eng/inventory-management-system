@@ -1,0 +1,43 @@
+name: CI
+
+# Fast feedback on every push and pull request: type checking, the unit test
+# suite and the production bundle. This runs on Linux because none of it needs
+# the Windows toolchain - the installer itself is built by build-windows.yml.
+
+on:
+  push:
+    branches:
+      - main
+      - 'claude/**'
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Type check, test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        # The tests run against node:sqlite, so a failure to compile the native
+        # module here is not fatal - the postinstall step warns and continues.
+        run: npm ci
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build the production bundles
+        run: npx electron-vite build
