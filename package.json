@@ -8,6 +8,10 @@
     "email": "support@logistics-erp.local"
   },
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tarunpareek1993rkl-eng/inventory-management-system.git"
+  },
   "private": true,
   "scripts": {
     "dev": "electron-vite dev",

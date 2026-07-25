@@ -22,11 +22,6 @@ npmRebuild: true
 nodeGypRebuild: false
 buildDependenciesFromSource: false
 
-extraResources:
-  - from: resources/templates
-    to: templates
-    filter: ['**/*']
-
 win:
   icon: build/icon.ico
   target:
