@@ -1,0 +1,40 @@
+DRIVER PAYROLL & FLEET MANAGEMENT ERP
+END USER LICENCE AGREEMENT
+
+1. LICENCE
+   This software is licensed, not sold. Subject to this agreement the licensee
+   is granted a non-exclusive licence to install and use the software on the
+   computers of the licensed organisation for its internal business purposes.
+
+2. OFFLINE OPERATION
+   The software operates entirely on the local computer. It does not transmit
+   any data over a network and requires no internet connection to function.
+   All information is stored in a local, encrypted SQLite database file.
+
+3. DATA OWNERSHIP AND RESPONSIBILITY
+   All data entered into the software belongs to the licensee. The licensee is
+   responsible for taking and safeguarding backups. The software provides
+   automatic and manual backup tools for this purpose; the database file and
+   its accompanying key file must be kept together.
+
+4. PAYROLL FIGURES
+   The software assists with payroll preparation. Statutory compliance,
+   verification of the figures produced, and payment of wages remain the
+   responsibility of the licensee.
+
+5. WARRANTY DISCLAIMER
+   The software is provided "as is", without warranty of any kind, express or
+   implied, including but not limited to the warranties of merchantability and
+   fitness for a particular purpose.
+
+6. LIMITATION OF LIABILITY
+   In no event shall the authors or copyright holders be liable for any claim,
+   damages or other liability arising from, out of, or in connection with the
+   software or its use.
+
+7. THIRD-PARTY COMPONENTS
+   This product includes open-source components (Electron, React, SQLite,
+   AG Grid Community, Chart.js, pdf-lib, SheetJS and Lucide icons), each
+   distributed under its own licence.
+
+By installing this software you accept the terms of this agreement.
