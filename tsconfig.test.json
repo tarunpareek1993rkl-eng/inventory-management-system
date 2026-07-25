@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.node.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "composite": false,
+    "declaration": false,
+    "rootDir": "src",
+    "outDir": ".tmp-test",
+    "noUnusedLocals": false
+  },
+  "include": ["src/main/**/*.ts", "src/shared/**/*.ts"]
+}

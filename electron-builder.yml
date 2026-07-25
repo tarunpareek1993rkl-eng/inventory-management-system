@@ -1,0 +1,59 @@
+appId: com.logistics.driverpayrollerp
+productName: Driver Payroll & Fleet Management ERP
+copyright: Copyright (c) 2026 Logistics ERP Systems
+
+directories:
+  buildResources: build
+  output: release
+
+files:
+  - out/**/*
+  - package.json
+  - '!**/*.map'
+  - '!**/{.eslintrc,.editorconfig,.prettierrc,.gitignore,.github}'
+  - '!**/{test,tests,__tests__,docs,doc,example,examples}/**'
+
+asar: true
+asarUnpack:
+  - '**/node_modules/better-sqlite3-multiple-ciphers/**'
+
+# Native module (encrypted SQLite) must be compiled against the Electron ABI.
+npmRebuild: true
+nodeGypRebuild: false
+buildDependenciesFromSource: false
+
+extraResources:
+  - from: resources/templates
+    to: templates
+    filter: ['**/*']
+
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+    - target: portable
+      arch: [x64]
+  artifactName: ${productName}-Setup-${version}-${arch}.${ext}
+  executableName: DriverPayrollERP
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Driver Payroll ERP
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  deleteAppDataOnUninstall: false
+  license: build/license.txt
+  runAfterFinish: true
+
+portable:
+  artifactName: ${productName}-Portable-${version}.${ext}
+
+compression: maximum

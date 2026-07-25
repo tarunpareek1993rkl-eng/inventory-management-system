@@ -1,0 +1,53 @@
+{
+  "name": "driver-payroll-fleet-erp",
+  "version": "1.0.0",
+  "description": "Driver Payroll & Fleet Management ERP - Offline Windows desktop application for transport & logistics companies",
+  "main": "./out/main/index.js",
+  "author": {
+    "name": "Logistics ERP Systems",
+    "email": "support@logistics-erp.local"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "electron-vite dev",
+    "start": "electron-vite preview",
+    "build": "npm run typecheck && electron-vite build",
+    "typecheck:node": "tsc --noEmit -p tsconfig.node.json",
+    "typecheck:web": "tsc --noEmit -p tsconfig.web.json",
+    "typecheck": "npm run typecheck:node && npm run typecheck:web",
+    "test": "node scripts/run-tests.mjs",
+    "rebuild": "electron-rebuild -f -w better-sqlite3-multiple-ciphers",
+    "postinstall": "electron-builder install-app-deps || node scripts/postinstall-warn.mjs",
+    "build:win": "npm run build && electron-builder --win --config electron-builder.yml",
+    "build:win:portable": "npm run build && electron-builder --win portable --config electron-builder.yml",
+    "build:dir": "npm run build && electron-builder --dir --config electron-builder.yml"
+  },
+  "dependencies": {
+    "better-sqlite3-multiple-ciphers": "^12.11.1"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.0",
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "ag-grid-community": "^36.0.2",
+    "ag-grid-react": "^36.0.2",
+    "chart.js": "^4.5.1",
+    "date-fns": "^4.4.0",
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3",
+    "electron-vite": "^5.0.0",
+    "lucide-react": "^1.26.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.2.0",
+    "react-chartjs-2": "^5.3.1",
+    "react-dom": "^19.2.0",
+    "react-router-dom": "^7.18.1",
+    "typescript": "^5.9.2",
+    "vite": "^7.1.0",
+    "xlsx": "^0.18.5"
+  }
+}
